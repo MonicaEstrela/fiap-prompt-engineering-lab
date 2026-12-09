@@ -1645,3 +1645,100 @@ Perguntas do grupo em `perguntas_teste_v2.json`:
 | 1 | O roteador por palavras-chave do v1 mandava para `outros` as perguntas com termos novos da base (Quantum Care, seller, recondicionado), sem buscar: 4 respostas erradas com a busca certa. No v2, `outros` passou a consultar a base, mas o roteador continua frágil para vocabulário novo. | Integração |
 | 2 | O limiar não separa "com resposta" de "sem resposta" (faixas sobrepostas entre 0,847 e 0,893): perguntas sem resposta chegam ao LLM com trechos parecidos (q09, 0,893), e só a regra do prompt impede a invenção. Em rodadas anteriores, a q09 respondeu "30 dias". | Prompt |
 | 3 | No Windows, o `--recriar` do Qdrant local não apagava a pasta da coleção (o SQLite continua aberto e o `rmtree` ignora o erro), e os pontos antigos voltavam (47 + 50 = 97). Corrigido em `kb_qdrant.criar_colecao()`, que agora apaga os pontos antes da coleção. Além disso, a chave do grupo no gateway tem cota de 100 mil tokens por hora: rodadas seguidas do teste esgotam a cota, e o agente passa a responder "Tive um problema" (429). | Índice / integração |
+
+### Validação final da entrega - Grupo 06
+
+Validação complementar realizada em 08 e 09/12/2026.
+
+#### Ambiente e indexação
+
+- Backend FastAPI na porta 8000.
+- Frontend React/Vite.
+- Qdrant local persistente.
+- Coleção quantum_kb.
+- Primeira indexação: 0 para 50 pontos.
+- Segunda indexação: 50 para 50 pontos.
+- 47 chunks vigentes e 3 substituídos.
+- Reindexação idempotente, sem duplicidade.
+
+#### Relatórios da entrega
+
+- [Lab 1 - Calibração](backend/results/lab1_calibracao.md)
+- [Lab 2 - Chunking](backend/results/lab2_chunking.md)
+- [Comparação de chunking](backend/results/comparacao_chunking.md)
+- [Resultados do agente v1](backend/results/teste_v1.jsonl)
+- [Resultados do agente v2](backend/results/teste_v2.jsonl)
+- [Avaliação original das respostas](backend/results/avaliacao_respostas.md)
+
+#### Testes complementares do agente v2
+
+O conjunto de testes foi ampliado para incluir explicitamente
+os cenários de air fryer e software com lacre violado.
+
+Foram executados 22 testes de ponta a ponta sem erros de execução:
+
+- 6 perguntas da Aula 02;
+- 15 perguntas originais da Aula 03;
+- 2 perguntas complementares;
+- 1 pergunta duplicada removida (criptomoeda).
+
+| Cenário obrigatório | Resultado observado |
+|---|---|
+| Air fryer | Prazo vigente de 30 dias, com fontes |
+| Lacre de software violado | Exceção identificada, com fontes |
+| Criptomoeda | Ausência de evidências, needs_human=true e sources=[] |
+
+As quatro perguntas sem resposta da base foram sinalizadas
+para atendimento humano.
+
+Os resultados históricos de calibração, chunking e avaliação
+das 15 perguntas originais foram preservados. Os 22 testes
+correspondem à execução final ampliada e não representam
+uma nova medição de Hit@3 ou MRR.
+
+#### Conclusão
+
+O agente v2 evoluiu a solução da Aula 02 por meio de
+indexação vetorial persistente, controle de versões,
+filtro de vigência e recuperação de evidências.
+
+A combinação entre busca vetorial, metadados e regras
+do prompt reduz o risco de respostas desatualizadas
+ou sem sustentação na base de conhecimento.
+
+#### Resultados finais da validação ampliada - 09/12/2026
+
+A comparação complementar foi executada com 27 perguntas,
+sendo 23 com resposta na base e 4 sem resposta,
+incluindo as 10 perguntas do grupo.
+
+| Indicador | V1 | V2 sem filtro | V2 com filtro |
+|---|---:|---:|---:|
+| Chunks | 47 | 50 | 50 |
+| Palavras/chunk | 61 | 63 | 63 |
+| Hit@3 | 100% | 100% | 100% |
+| MRR | 0.855 | 0.884 | 0.949 |
+| Tokens/pergunta | 356 | 308 | 307 |
+| Trechos desatualizados | 9 | 11 | 0 |
+
+A redução estimada de tokens por pergunta foi de 13,76%
+em relação ao agente v1.
+
+A avaliação automatizada final apresentou:
+
+- 22 testes de ponta a ponta executados.
+- 17 de 17 cenários aprovados pelo gabarito.
+- 13 respostas corretas para perguntas com evidência.
+- 4 perguntas sem resposta encaminhadas para atendimento humano.
+- 0 casos de busca correta com resposta errada.
+- 0 respostas inventadas nos cenários sem resposta.
+
+As métricas originais de calibração e a comparação entre
+múltiplas estratégias de chunking permanecem registradas
+nos relatórios lab1_calibracao.md e lab2_chunking.md.
+
+A comparação ampliada e a avaliação final estão registradas
+em comparacao_chunking.md e avaliacao_respostas.md.
+
+Os resultados são limitados ao conjunto de testes avaliado
+e não representam uma garantia de acerto para qualquer pergunta.

@@ -213,5 +213,35 @@
       "a entrega expressa custa"
     ],
     "needs_human_esperado": true
+  },
+  {
+    "id": "q16",
+    "pergunta": "Comprei uma air fryer há 20 dias e me arrependi da compra. Ainda posso devolver o produto?",
+    "tem_resposta": true,
+    "doc_esperado": "quantum_returns.md",
+    "secao_esperada": "3.1",
+    "evidencia": "em até 30 dias corridos",
+    "armadilha": "versao",
+    "fato_esperado": [
+      "30 dias"
+    ],
+    "fato_proibido": [
+      "até 7 dias corridos"
+    ],
+    "needs_human_esperado": false
+  },
+  {
+    "id": "q17",
+    "pergunta": "Comprei um software e abri o lacre da embalagem. Posso devolver o produto por arrependimento?",
+    "tem_resposta": true,
+    "doc_esperado": "quantum_returns.md",
+    "secao_esperada": "3.3",
+    "evidencia": "lacre de software",
+    "armadilha": "excecao",
+    "fato_esperado": [
+      "não"
+    ],
+    "fato_proibido": [],
+    "needs_human_esperado": false
   }
 ]
