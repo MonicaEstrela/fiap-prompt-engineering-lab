@@ -74,7 +74,8 @@ def tokenizar(texto: str) -> list[str]:
     #      do termo se vocês acrescentarem "_" às duas classes de caracteres: decidam e justifiquem;
     #   3. devolva a lista de termos (com repetições: o BM25 conta a frequência).
     # Teste: python kb_bm25.py tokens "Meu pedido ORD-2026-10005 não chegou" e python kb_bm25.py teste
-    raise NotImplementedError("Aula 04 · Lab 1 · Parte 1: escreva a tokenização em kb_bm25.tokenizar()")
+    texto = _sem_acento(texto.lower())
+    return re.findall(r"[a-z0-9]+(?:[-_][a-z0-9]+)*", texto)
 
 
 @lru_cache(maxsize=1)
@@ -102,7 +103,26 @@ def buscar(pergunta: str, k: int = K_PADRAO) -> list[dict]:
     #   4. devolva [{**chunks()[i], "score": float(scores[i]), "origem": "bm25"} ...].
     #   Cuidado: copie o chunk com {**c}; não altere o dicionário de chunks(), que é compartilhado.
     # Teste: python kb_bm25.py buscar "Quantum Care Plus franquia". O 1º lugar é quantum_care.md · 2.1.
-    raise NotImplementedError("Aula 04 · Lab 1 · Parte 1: busque no índice BM25 em kb_bm25.buscar()")
+    if k <= 0:
+        return []
+
+    scores = indice().get_scores(tokenizar(pergunta))
+
+    indices = [
+        i for i, score in enumerate(scores)
+        if score > 0
+    ]
+
+    indices.sort(key=lambda i: scores[i], reverse=True)
+
+    return [
+        {
+            **chunks()[i],
+            "score": float(scores[i]),
+            "origem": "bm25",
+        }
+        for i in indices[:k]
+    ]
 
 
 # ---------------------------------------------------------------- verificação (Lab 1 · Parte 1)

@@ -279,7 +279,25 @@ def buscadores_v3() -> dict[str, Callable[[str], list[dict]]]:
     #   - hibrido_rerank: reranker.reordenar(pergunta, <os candidatos da hibrido>).
     #   E devolva {"v2": v2, "bm25": bm25, "hibrido": hibrido, "hibrido_rerank": hibrido_rerank}.
     # Teste: python comparar.py --v3
-    raise NotImplementedError("Aula 04 · Lab 1 · Parte 4: escreva as buscas bm25, hibrido e hibrido_rerank em comparar.buscadores_v3()")
+    def bm25(pergunta: str) -> list[dict]:
+        return kb_bm25.buscar(pergunta, k=K_MRR)
+
+    def hibrido(pergunta: str) -> list[dict]:
+        return kb_hibrido.buscar(
+            pergunta,
+            k=config.KB_CANDIDATOS
+        )
+
+    def hibrido_rerank(pergunta: str) -> list[dict]:
+        candidatos = hibrido(pergunta)
+        return reranker.reordenar(pergunta, candidatos)
+
+    return {
+        "v2": v2,
+        "bm25": bm25,
+        "hibrido": hibrido,
+        "hibrido_rerank": hibrido_rerank,
+    }
 
 
 def perguntas_v3() -> list[dict]:
