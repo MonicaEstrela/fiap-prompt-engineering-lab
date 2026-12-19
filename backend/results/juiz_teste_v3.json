@@ -1,0 +1,136 @@
+{
+ "teste": "teste_v3.jsonl",
+ "temperatura": 0.1,
+ "medias": {
+  "fidelidade": 0.786,
+  "relevancia": 0.524
+ },
+ "por_pergunta": {
+  "q01": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que o cliente pode devolver por arrependimento em até 30 dias corridos a partir da data de entrega, que a Quantum amplia o prazo legal de 7 dias para 30 dias e que após esse período a devolução por arrependimento não é mais possível. Todas essas informações estão explicitamente presentes no trecho fornecido, sem alteração de sentido ou adição de fatos não suportados.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é sobre quantos dias o cliente tem para devolver um produto por arrependimento. A resposta informa claramente o prazo de 30 dias corridos, a partir da entrega, e ainda esclarece o que ocorre após esse prazo, respondendo de forma direta e completa à dúvida."
+  },
+  "q02": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que fones intra-auriculares com a embalagem interna aberta não podem ser devolvidos por arrependimento e que esses produtos só podem ser atendidos pela garantia em caso de defeito. O trecho da política confirma que fones intra-auriculares com a embalagem interna aberta não são aceitos por arrependimento e que esses itens continuam cobertos pela garantia em caso de defeito. Não há invenção de prazos ou condições adicionais além do que está implícito no texto. Portanto, todas as afirmações estão sustentadas pelos trechos.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta do cliente é se pode devolver um fone intra-auricular após abrir a embalagem por arrependimento. A resposta aborda diretamente essa situação, esclarecendo que, se a embalagem interna foi aberta e é apenas arrependimento, a devolução não é permitida, e ainda complementa com a alternativa de acionar a garantia em caso de defeito. Assim, responde de forma direta e completa à dúvida apresentada."
+  },
+  "q03": {
+   "fidelidade": 1,
+   "justificativa_fidelidade": "A resposta apenas declara, de forma genérica, que pode ajudar com dúvidas sobre pedidos, entregas, pagamentos, trocas, devoluções e garantias, sem inventar prazos, valores ou políticas não sustentadas pelos trechos. Como não há trechos fornecendo políticas sobre cobertura de preço, não há contradição nem invenção de fatos, mas também não há reconhecimento explícito da limitação de evidências.",
+   "relevancia": 0,
+   "justificativa_relevancia": "O cliente pergunta especificamente sobre o prazo para solicitar cobertura de preço sendo cliente platinum. A resposta não aborda prazo, nem política de cobertura de preço, nem encaminha para atendimento humano; limita-se a descrever genericamente o escopo de ajuda. Assim, não responde à dúvida do cliente."
+  },
+  "q04": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que, sem registro no site, o notebook QuantumTech tem apenas a garantia legal de 90 dias contra defeitos de fabricação, contados a partir da data de entrega, e que a garantia estendida de 12 meses só vale se o produto for registrado em até 30 dias após a compra. Isso está exatamente de acordo com o trecho 1.1 (garantia legal de 90 dias) e 1.2 (garantia estendida de 12 meses condicionada ao registro em até 30 dias; sem registro, vale apenas a garantia legal de 90 dias). Não há informações inventadas nem contradições.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é sobre quanto tempo de garantia o cliente tem sem ter registrado o notebook QuantumTech. A resposta informa diretamente que, nessa situação, ele tem apenas 90 dias de garantia legal e explica a condição da garantia estendida e o fato de que, sem registro, ela não se aplica. Assim, responde de forma direta e completa à dúvida."
+  },
+  "q05": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que o prazo de arrependimento para compras entregues na Colômbia é de 15 dias corridos, o que está exatamente de acordo com o trecho da política. A menção de que esse prazo conta a partir da data de entrega do pedido é compatível com a formulação geral de prazo de arrependimento, ainda que não explicitada no trecho, e não contradiz a política. A referência genérica às demais condições da Política de Trocas e Devoluções também está alinhada ao trecho, que diz que os demais itens valem para todos os países, salvo regra local mais favorável.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é especificamente sobre o prazo de arrependimento para uma compra entregue na Colômbia, e a resposta informa de forma direta que são 15 dias corridos, acrescentando apenas um contexto mínimo sobre a aplicação da política. Assim, atende integralmente e de forma direta à dúvida do cliente."
+  },
+  "q06": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que a avaria deve ser comunicada em até 7 dias corridos após a entrega e que, dentro desse prazo, o cliente tem direito à troca por produto novo ou reembolso integral, incluindo frete, sem custo de devolução. Todas essas informações constam exatamente no trecho da política fornecida, sem alterações de sentido ou adição de fatos não suportados.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é sobre em quantos dias é preciso avisar que o produto chegou quebrado. A resposta informa claramente o prazo de 7 dias corridos e, embora traga detalhes adicionais sobre direitos de troca e reembolso, continua diretamente relacionada ao tema e atende integralmente à dúvida do cliente."
+  },
+  "q07": {
+   "fidelidade": 1,
+   "justificativa_fidelidade": "A resposta apenas descreve genericamente o escopo do atendimento (pedidos, entregas, pagamentos, trocas, devoluções e garantias) sem inventar políticas ou fatos não sustentados pelos trechos. Como não há trechos fornecendo informações, não há contradição nem criação de dados específicos.",
+   "relevancia": 0,
+   "justificativa_relevancia": "A resposta não aborda a pergunta sobre venda de celular recondicionado e não esclarece a falta de informação nem encaminha o cliente para outro canal. É apenas uma mensagem genérica de escopo, portanto não responde à dúvida do cliente."
+  },
+  "q08": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma apenas que não encontrou a informação nas políticas e encaminha para um atendente humano, sem inventar nenhuma política ou dado não suportado. Dado que não há trechos disponíveis, reconhecer a ausência de informação e encaminhar é totalmente fiel às evidências.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A resposta aborda diretamente a pergunta sobre pagamento em criptomoeda, explicando que essa informação não foi encontrada nas políticas e encaminhando para um atendente humano para confirmação, o que é considerado atendimento adequado na ausência de evidências."
+  },
+  "q09": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma não ter encontrado a informação nas políticas e não apresenta nenhum prazo ou condição não sustentado pelos trechos. Como não há trechos disponíveis, reconhecer a ausência de informação e não inventar dados é totalmente fiel às evidências.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A resposta aborda diretamente a dúvida ao dizer que não encontrou o prazo de arrependimento e encaminha o caso para um atendente humano, o que é o procedimento adequado na ausência de evidências."
+  },
+  "q10": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "O agente afirma não ter encontrado a informação nas políticas e encaminha para um atendente humano, sem inventar nenhuma condição de garantia ou política inexistente. Como não há trechos disponíveis, reconhecer a limitação e encaminhar é totalmente compatível com as evidências.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A resposta lida diretamente com a dúvida sobre cobertura de roubo, explicando que não encontrou a informação e encaminhando para atendimento humano para confirmação, o que é considerado atendimento adequado na ausência de evidências."
+  },
+  "q11": {
+   "fidelidade": 1,
+   "justificativa_fidelidade": "A resposta apenas descreve genericamente o escopo de ajuda do atendimento (pedidos, entregas, pagamentos etc.) sem inventar informações sobre o plano ou sua franquia. Não há contradição com trechos, mas também não há uso de evidências específicas.",
+   "relevancia": 0,
+   "justificativa_relevancia": "A pergunta é sobre a franquia do plano Quantum Care Plus, e a resposta não aborda essa dúvida nem encaminha para atendimento humano; limita-se a uma mensagem genérica de escopo de suporte."
+  },
+  "q12": {
+   "fidelidade": 1,
+   "justificativa_fidelidade": "A resposta do agente é apenas uma mensagem genérica sobre o escopo do atendimento (pedidos, entregas, pagamentos, trocas, devoluções e garantias) e não inventa nenhuma política específica sobre Quantum Care ou marketplace. Como não há trechos fornecidos, não há contradição nem criação de fatos não sustentados.",
+   "relevancia": 0,
+   "justificativa_relevancia": "A resposta não aborda a dúvida do cliente sobre poder ou não contratar o Quantum Care para um notebook comprado de seller parceiro no marketplace, nem reconhece falta de informação ou encaminha para outro canal. É apenas uma mensagem genérica de escopo, portanto não responde à pergunta."
+  },
+  "q13": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que o cliente precisa acionar o Quantum Care em até 15 dias corridos após o aparecimento do defeito ou acidente, o que está exatamente de acordo com o trecho fornecido. Também descreve corretamente que o acionamento é feito pela área “Meus pedidos” ou pelo chat, com número do pedido e descrição do problema, e que a Quantum pode solicitar fotos, vídeos ou envio do produto para triagem técnica, tudo sustentado pelo documento. Não há informações inventadas ou em contradição com as evidências.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é especificamente sobre o prazo para acionar o Quantum Care após o aparecimento do defeito, e a resposta informa de forma direta e clara que o prazo é de até 15 dias corridos, atendendo integralmente à dúvida. As informações adicionais sobre como acionar e possível solicitação de fotos/vídeos são pertinentes e não desviam do foco."
+  },
+  "q14": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que pedidos acima de R$ 299,00 têm frete grátis apenas na modalidade padrão e que a entrega expressa é sempre cobrada à parte, mesmo em pedidos de R$ 350,00 ou superiores. Isso está exatamente de acordo com o trecho da política de entregas fornecido, sem adicionar nem alterar condições.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A dúvida do cliente é se, com um pedido de R$ 350,00, a entrega expressa também teria frete grátis. A resposta esclarece diretamente que o frete grátis se aplica apenas à modalidade padrão e que a entrega expressa continua sendo cobrada, respondendo de forma completa e direta à pergunta."
+  },
+  "q15": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma não ter encontrado a informação nas políticas e encaminha para um atendente humano, sem inventar valores, prazos ou condições inexistentes. Como não há trechos disponíveis, reconhecer a ausência de evidências e encaminhar é totalmente compatível com a rubrica.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é sobre o custo da entrega expressa. Diante da falta de evidências, a resposta informa claramente que não encontrou a informação e encaminha para atendimento humano, atendendo de forma adequada à dúvida dentro das limitações."
+  },
+  "q16": {
+   "fidelidade": 1,
+   "justificativa_fidelidade": "A resposta apenas declara, de forma genérica, que pode ajudar com dúvidas sobre pedidos, entregas, pagamentos, trocas, devoluções e garantias, sem inventar políticas, prazos ou condições não sustentados pelos trechos (que são inexistentes). Não há contradição com evidências, mas também não há reconhecimento explícito de limitação.",
+   "relevancia": 0,
+   "justificativa_relevancia": "A resposta não aborda a dúvida específica sobre possibilidade de contratar o Quantum Care para um celular de seller parceiro no marketplace, nem orienta ou encaminha o cliente. É apenas uma mensagem genérica de escopo de atendimento."
+  },
+  "q17": {
+   "fidelidade": 1,
+   "justificativa_fidelidade": "A resposta apenas declara, de forma genérica, o escopo do que pode ajudar (pedidos, entregas, pagamentos etc.) e não inventa nenhuma política, prazo ou condição inexistente nos trechos. Como não há trechos fornecidos, não há contradição possível. Trata-se de uma mensagem genérica sem uso de informações de política.",
+   "relevancia": 0,
+   "justificativa_relevancia": "A resposta não aborda a dúvida do cliente sobre o rastreio parado há 11 dias úteis nem se é possível enviar outro pacote. Limita-se a informar genericamente o escopo do atendimento, sem responder à pergunta nem encaminhar para atendimento humano."
+  },
+  "q18": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta apenas solicita o número do pedido e não faz nenhuma afirmação sobre políticas, prazos ou significados de status. Como não há invenção de fatos nem contradição com trechos (e não há trechos fornecidos), a fidelidade é adequada.",
+   "relevancia": 0,
+   "justificativa_relevancia": "O cliente perguntou especificamente o significado do status 'awaiting_pickup'. A resposta não explica o status nem reconhece limitação de informação, apenas pede o número do pedido, o que não é necessário para esclarecer o significado do status. Portanto, não responde à dúvida do cliente."
+  },
+  "q19": {
+   "fidelidade": 1,
+   "justificativa_fidelidade": "A resposta apenas declara, de forma genérica, que pode ajudar com dúvidas sobre pedidos, entregas, pagamentos, trocas, devoluções e garantias, sem inventar políticas, prazos ou condições não presentes nos trechos. Como não há trechos fornecidos, não há risco de contradição. Trata-se de uma mensagem genérica, sem criação de fatos novos.",
+   "relevancia": 0,
+   "justificativa_relevancia": "A resposta não aborda a dúvida específica do cliente sobre poder ou não recusar a entrega de uma caixa molhada e danificada, nem reconhece falta de informação ou encaminha para atendimento humano. É apenas uma mensagem genérica de escopo de atendimento, portanto não responde à pergunta."
+  },
+  "q20": {
+   "fidelidade": 1,
+   "justificativa_fidelidade": "A resposta apenas declara, de forma genérica, que pode ajudar com dúvidas sobre pedidos, entregas, pagamentos, trocas, devoluções e garantias, sem inventar horários, políticas ou qualquer fato não sustentado pelos trechos. Como não há evidências fornecidas e nenhuma política é afirmada, não há contradição nem invenção de informações.",
+   "relevancia": 0,
+   "justificativa_relevancia": "A resposta não aborda a pergunta sobre horário de funcionamento dos pontos parceiros de retirada aos domingos, nem reconhece falta de informação ou encaminha para atendimento humano. É apenas uma mensagem genérica de escopo de atendimento, portanto não responde à dúvida do cliente."
+  },
+  "q21": {
+   "fidelidade": 1,
+   "justificativa_fidelidade": "A resposta apenas descreve genericamente o escopo de atendimento (pedidos, entregas, pagamentos, trocas, devoluções e garantias) sem inventar políticas, valores ou condições não presentes nos trechos. Como não há trechos fornecendo informação sobre o plano Quantum Care, não há contradição nem criação de fatos.",
+   "relevancia": 0,
+   "justificativa_relevancia": "A resposta não aborda a pergunta sobre a franquia por acionamento do plano Quantum Care nem reconhece falta de informação ou encaminha para atendimento humano; limita-se a uma mensagem genérica de escopo."
+  }
+ }
+}

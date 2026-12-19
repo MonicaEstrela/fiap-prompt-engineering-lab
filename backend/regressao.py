@@ -38,31 +38,50 @@ TOLERANCIAS = {"correcao": 0.02, "fidelidade": 0.05}
 
 
 def comparar_versoes(base: dict, nova: dict, tolerancias: dict = TOLERANCIAS) -> dict:
-    """Compara as métricas de duas versões (o JSON do avaliar_respostas.py --salvar, com a fidelidade
-    acrescentada pelo juiz.py avaliar) e decide se a nova pode substituir a base.
+    """Compara as métricas das versões e identifica regressões."""
 
-    Devolve:
-        {
-            "deltas": {"correcao": -0.05, "fidelidade": 0.02},   # nova - base; None se faltar em alguma
-            "motivos": ["correção caiu 0.050 (tolerância 0.02)", "fato proibido em q16"],
-            "pioraram": ["q05"],          # ids certos na base e errados na nova, em ordem
-            "fatos_proibidos": ["q16"],   # ids da nova com fato proibido
-            "bloqueia": True,             # há pelo menos um motivo
-        }
+    deltas = {}
+    motivos = []
 
-    Regras:
-      - para cada métrica de tolerancias: se as duas versões têm a métrica e
-        nova - base < -tolerancia, acrescente um motivo. Se alguma não tem (o juiz não rodou), o delta é None
-        e a métrica não bloqueia;
-      - cada id em nova["fatos_proibidos"] acrescenta um motivo "fato proibido em <id>";
-      - pioraram: ids que estão nos dois por_pergunta, com "ok" true na base e false na nova. Só informa;
-      - bloqueia = existe pelo menos um motivo.
-    """
-    # TODO [Aula 04 · Lab 2 · Parte 3] Aplique as regras acima e devolva o dicionário do exemplo.
-    #   Use round(nova[m] - base[m], 3) nos deltas, para o 0.1 + 0.2 do float não decidir nada.
-    #   Cuidado com o limite: uma queda exatamente igual à tolerância NÃO bloqueia.
-    # Teste: python regressao.py teste
-    raise NotImplementedError("Aula 04 · Lab 2 · Parte 3: compare as duas versões em regressao.comparar_versoes()")
+    for metrica, tolerancia in tolerancias.items():
+        valor_base = base.get(metrica)
+        valor_nova = nova.get(metrica)
+
+        if valor_base is None or valor_nova is None:
+            deltas[metrica] = None
+            continue
+
+        delta = round(valor_nova - valor_base, 3)
+        deltas[metrica] = delta
+
+        if delta < -tolerancia:
+            motivos.append(
+                f"{metrica} caiu {abs(delta):.3f} "
+                f"(tolerância {tolerancia:.2f})"
+            )
+
+    fatos_proibidos = sorted(set(nova.get("fatos_proibidos", [])))
+
+    for id_ in fatos_proibidos:
+        motivos.append(f"fato proibido em {id_}")
+
+    perguntas_base = base.get("por_pergunta", {})
+    perguntas_nova = nova.get("por_pergunta", {})
+
+    pioraram = sorted(
+        id_
+        for id_ in perguntas_base.keys() & perguntas_nova.keys()
+        if perguntas_base[id_].get("ok") is True
+        and perguntas_nova[id_].get("ok") is False
+    )
+
+    return {
+        "deltas": deltas,
+        "motivos": motivos,
+        "pioraram": pioraram,
+        "fatos_proibidos": fatos_proibidos,
+        "bloqueia": bool(motivos)
+    }
 
 
 # ---------------------------------------------------------------- verificação

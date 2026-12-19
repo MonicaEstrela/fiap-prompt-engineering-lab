@@ -1,0 +1,136 @@
+{
+ "teste": "teste_v2_golden.jsonl",
+ "temperatura": 0.1,
+ "medias": {
+  "fidelidade": 0.976,
+  "relevancia": 0.952
+ },
+ "por_pergunta": {
+  "q01": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que o cliente pode devolver por arrependimento em até 30 dias corridos a partir da entrega no Brasil, que esse prazo amplia o prazo legal de 7 dias e que o frete de devolução não tem custo para o cliente, tudo alinhado ao trecho 3.1. Também menciona que para outros países os prazos variam, citando que México, Chile e Estados Unidos têm 30 dias e que outros países têm prazos menores, o que está de acordo com o trecho 6.1 (30 dias para México, Chile e EUA, e prazos menores para Colômbia, Portugal e Argentina). Não há contradições nem invenções em relação aos trechos.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é sobre o prazo para devolver um produto por arrependimento. A resposta informa claramente o prazo de 30 dias para o Brasil, que é o cenário padrão, e ainda complementa com a variação por país e a possibilidade de detalhar conforme o país de entrega. Assim, responde diretamente à dúvida principal e adiciona informação útil sobre outros países, mantendo-se relevante."
+  },
+  "q02": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que a devolução por arrependimento não é possível para fones intra-auriculares com embalagem interna aberta e que, mesmo assim, continuam cobertos por garantia em caso de defeito. O trecho 3.3 confirma exatamente essas condições. A menção ao prazo geral de 30 dias para outros produtos também está alinhada ao trecho 3.1. Não há invenções nem contradições em relação às evidências.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é se pode devolver um fone intra-auricular após abrir a embalagem. A resposta aborda diretamente essa situação específica, esclarecendo que não é possível a devolução por arrependimento nesse caso e complementa com a informação sobre garantia em caso de defeito, o que é pertinente. Assim, responde de forma direta e completa à dúvida do cliente."
+  },
+  "q03": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que clientes platinum podem solicitar a cobertura de preço em até 7 dias após a compra, que isso vale para loja parceira e que após esse prazo a política não se aplica. O trecho informa exatamente que clientes premium e platinum têm até 7 dias após a compra para solicitar a devolução da diferença quando encontrarem o mesmo produto mais barato em loja parceira. Não há contradições nem invenções; apenas um reforço de que o prazo conta a partir da data da compra, o que é coerente com 'após a compra'.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é especificamente sobre até quando um cliente platinum pode pedir para a Quantum cobrir o preço de outra loja. A resposta informa diretamente o prazo de 7 dias após a compra e esclarece que a solicitação deve ser feita dentro desse período, respondendo de forma completa e direta à dúvida."
+  },
+  "q04": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que, sem registro no site, o notebook QuantumTech tem apenas a garantia legal de 90 dias contra defeitos de fabricação, contados a partir da data de entrega, o que está exatamente de acordo com o trecho 1.1 e com a condição do trecho 1.2 de que, sem registro em até 30 dias, vale apenas a garantia legal. Também explica corretamente que a garantia estendida de 12 meses só se aplica com o registro em até 30 dias, conforme o trecho 1.2. Por fim, menciona que produtos de outras marcas seguem a garantia do fabricante informada na página do produto, o que também está alinhado ao trecho 1.2. Não há informações inventadas ou em contradição com os trechos.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é sobre quanto tempo de garantia o cliente tem em um notebook QuantumTech sem registro no site. A resposta informa diretamente que, nessa situação, o cliente tem apenas 90 dias de garantia legal, respondendo de forma completa e direta à dúvida. As informações adicionais sobre a garantia estendida e sobre produtos de outras marcas são pertinentes ao contexto e não desviam do foco principal."
+  },
+  "q05": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que o prazo de arrependimento para compras entregues na Colômbia é de 15 dias corridos, o que está exatamente de acordo com o trecho da política (15 dias corridos para Colômbia). A menção de que é a partir da data de entrega do produto é compatível com a interpretação usual do prazo de arrependimento e não contradiz o texto, embora não esteja explicitamente escrito; ainda assim, não altera o sentido da política. Não há outros fatos inventados.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é diretamente sobre o prazo de arrependimento para compras entregues na Colômbia, e a resposta informa claramente esse prazo (15 dias corridos) e contextualiza que é para devolução por arrependimento conforme a política. Atende integralmente à dúvida."
+  },
+  "q06": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que a avaria deve ser comunicada em até 7 dias corridos após a entrega e que, dentro desse prazo, o cliente tem direito à troca por produto novo ou reembolso integral, incluindo frete, sem custo de retorno. Todos esses pontos estão explicitamente descritos no trecho da política (produto quebrado, prazo de 7 dias corridos, direito à troca ou reembolso integral com frete e sem custo de retorno). Não há informação inventada ou em contradição com o documento.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é apenas sobre em quantos dias é preciso avisar que o produto chegou quebrado. A resposta informa claramente o prazo de 7 dias corridos após a entrega e, embora acrescente detalhes sobre direitos de troca e reembolso, continua diretamente relacionada ao tema e não desvia do foco. A dúvida do cliente é plenamente atendida."
+  },
+  "q07": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que a Quantum Commerce não vende produtos usados ou recondicionados e que todos os itens, incluindo celulares, são novos, lacrados e com nota fiscal. Isso está totalmente alinhado com o trecho da política, que diz que a Quantum vende apenas produtos novos, lacrados e com nota fiscal, e não vende usados ou recondicionados.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é se a loja vende celular recondicionado. A resposta diz claramente que não vende produtos usados ou recondicionados e especifica que os celulares são novos, lacrados e com nota fiscal, respondendo de forma direta e completa à dúvida."
+  },
+  "q08": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que não há informação disponível nas políticas sobre aceitação de criptomoedas e, por isso, não confirma se é aceito ou não, encaminhando para um atendente humano. Como não há trechos fornecidos, não inventa nenhuma política nem contradiz evidências e reconhece explicitamente a limitação.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A resposta aborda diretamente a pergunta sobre pagamento em criptomoeda, explica que não há informação disponível e encaminha o caso para atendimento humano para obter a condição comercial atualizada, atendendo integralmente à dúvida dentro das limitações."
+  },
+  "q09": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que a política só traz prazos específicos para Brasil, México, Chile, Estados Unidos, Colômbia, Portugal e Argentina, o que está exatamente de acordo com o trecho. Também diz que, para os demais países, valem os demais itens da política salvo regra local mais favorável, o que também está textual no documento. Reconhece que não há regra específica para o Japão e não inventa prazo, encaminhando para atendimento humano. Não há contradições nem informações não suportadas.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é sobre o prazo de arrependimento para compras entregues no Japão. Como o trecho não menciona o Japão, a resposta explica que não há regra específica para esse país na política disponível e, portanto, não pode confirmar o prazo, encaminhando para um atendente humano. Diante da ausência de evidência, isso atende adequadamente à dúvida dentro das limitações."
+  },
+  "q10": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta descreve corretamente, com base no trecho 2.1, que a garantia cobre defeitos de funcionamento nos primeiros 30 dias com direito à troca direta ou reembolso se não houver estoque, e que a Quantum paga o frete. Também reproduz fielmente, com base no trecho 3.1, os exemplos de situações não cobertas (queda, impacto, líquidos, acessórios não compatíveis, instalação inadequada, desgaste natural, produtos abertos por terceiros). Sobre roubo, a resposta afirma que não há indicação de cobertura e, portanto, não pode afirmar que seja coberto, o que é compatível com a ausência de qualquer menção a roubo nos trechos. Ela ainda encaminha para confirmação em atendimento humano, reconhecendo a limitação das evidências. Não há invenção de políticas nem contradição com os trechos.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é se a garantia cobre roubo do celular. A resposta usa os trechos para explicar o que é coberto e o que não é, destaca que não há qualquer indicação de cobertura para roubo e, portanto, não pode afirmar que seja coberto, o que na prática responde à dúvida (não há evidência de cobertura para roubo). Também orienta a buscar confirmação em atendimento humano. Assim, responde diretamente à questão com base nas evidências disponíveis e lida adequadamente com a limitação de informação."
+  },
+  "q11": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que no plano Quantum Care Plus a franquia por acionamento é de R$ 150,00. O trecho fornecido mostra exatamente essa informação na tabela de planos, sem divergências ou omissões relevantes.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é especificamente sobre a franquia do plano Quantum Care Plus, e a resposta informa diretamente o valor da franquia por acionamento, atendendo integralmente à dúvida."
+  },
+  "q12": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que o Quantum Care só pode ser contratado para produtos vendidos por sellers com selo “Certificado” e que, para os demais sellers, vale apenas a garantia do fabricante, recomendando verificar se o seller é Certificado. Essas informações estão explicitamente descritas no trecho, inclusive como exceção para compras no marketplace. Não há contradições nem invenções além do que está no documento.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é se, tendo comprado um notebook de um seller parceiro no marketplace, o cliente pode contratar o Quantum Care. A resposta explica claramente que isso depende de o seller ter o selo Certificado e orienta como o cliente pode verificar essa condição, respondendo de forma direta e completa à dúvida."
+  },
+  "q13": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que o cliente precisa acionar o Quantum Care em até 15 dias corridos após o aparecimento do defeito ou acidente e que o acionamento é feito pela área “Meus pedidos” ou pelo chat, informando o número do pedido e descrevendo o problema. Todas essas informações constam exatamente no trecho 3.1 da política, sem alteração de sentido ou inclusão de dados não suportados.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é especificamente sobre o prazo para acionar o Quantum Care após o aparecimento do defeito. A resposta informa claramente esse prazo (15 dias corridos) e, embora acrescente o canal e o procedimento de acionamento, isso é complementar e não desvia do foco. A dúvida é respondida de forma direta e completa quanto ao prazo."
+  },
+  "q14": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que pedidos acima de R$ 299,00 têm frete grátis apenas na modalidade padrão e que a entrega expressa é sempre cobrada à parte, mesmo em pedidos de R$ 350,00 ou mais. Isso está exatamente de acordo com o trecho 1.3, que diz que pedidos acima de R$ 299,00 têm frete grátis na modalidade padrão e que a entrega expressa é sempre cobrada à parte. Também menciona que a entrega expressa é oferecida quando disponível para o endereço, o que é compatível com o trecho 1.2, que diz que a opção aparece no checkout apenas quando está disponível. Não há invenção nem contradição em relação às evidências.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta do cliente é se, com um pedido de R$ 350,00, a entrega expressa também sai com frete grátis. A resposta esclarece diretamente que o frete grátis se aplica apenas à modalidade padrão e que a entrega expressa continua sendo cobrada à parte, respondendo de forma clara e completa à dúvida. A explicação adicional sobre visualização das opções no checkout é pertinente ao contexto."
+  },
+  "q15": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que não tem acesso a valores específicos de frete, o que não é contradito pelos trechos. Confirma corretamente, com base no trecho 1.3, que a entrega expressa é sempre cobrada à parte, mesmo quando há frete grátis na modalidade padrão. Também afirma que a entrega expressa só aparece no checkout quando está disponível para o CEP, o que é compatível com o trecho 1.2, que diz que a opção aparece no checkout apenas quando está disponível. A orientação para o cliente verificar o valor exato via simulação de frete não inventa nenhuma política adicional. Não há contradições nem invenções de prazos ou valores.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é sobre o custo da entrega expressa para a cidade do cliente. A resposta explica que não é possível informar o valor específico, esclarece a política relevante (expressa sempre cobrada à parte e disponibilidade no checkout) e orienta claramente como o cliente pode obter o valor exato (simulação de frete na página do produto ou no carrinho, informando o CEP). Assim, responde de forma direta dentro das limitações de informação."
+  },
+  "q16": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que é possível contratar o Quantum Care para produtos vendidos por sellers parceiros no marketplace desde que o seller tenha o selo Certificado, e que para sellers não certificados vale apenas a garantia do fabricante, sem opção de adicionar o Quantum Care. Isso está exatamente alinhado com o trecho, que diz que produtos vendidos por sellers parceiros só podem receber o Quantum Care quando o seller tiver o selo Certificado e que, para os demais sellers, vale apenas a garantia do fabricante. Não há informações inventadas ou em contradição com o documento.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta do cliente é se dá para colocar o Quantum Care em um celular comprado de um seller parceiro no marketplace. A resposta aborda diretamente essa dúvida, explicando a condição do selo Certificado e o que acontece quando o seller não é certificado, além de orientar a verificar essa informação na página do vendedor. Assim, responde de forma direta e completa à questão."
+  },
+  "q17": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que após mais de 10 dias úteis sem atualização o pedido pode ser considerado extraviado e que, nesses casos, a política prevê escolha entre reenvio (se houver estoque) ou reembolso integral com frete, o que está exatamente de acordo com o trecho 3.1. Também informa corretamente que é necessário contato com atendimento para validação com a transportadora, sem inventar novas condições. Portanto, todos os pontos relevantes estão sustentados pelas evidências.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta do cliente é se, após 11 dias úteis sem atualização, é possível mandar outro pacote. A resposta explica que com mais de 10 dias úteis sem atualização o pedido pode ser considerado extraviado e que, nessa situação, o cliente pode optar pelo reenvio ou reembolso, além de orientar o contato com o atendimento para efetivar a escolha. Isso responde diretamente à dúvida sobre a possibilidade de envio de outro pedido e complementa com o procedimento necessário."
+  },
+  "q18": {
+   "fidelidade": 1,
+   "justificativa_fidelidade": "A resposta apenas solicita o número do pedido e não faz nenhuma afirmação sobre políticas, prazos ou significados de status. Como não há invenção de fatos nem contradição com trechos (e não há trechos fornecidos), a fidelidade é aceitável, ainda que genérica.",
+   "relevancia": 0,
+   "justificativa_relevancia": "O cliente perguntou especificamente o significado do status 'awaiting_pickup'. A resposta não explica o status nem reconhece falta de informação, apenas pede o número do pedido, o que não é necessário para esclarecer o significado do status. Portanto, não responde à dúvida do cliente."
+  },
+  "q19": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que o cliente pode recusar a entrega se a embalagem estiver molhada, violada ou visivelmente danificada, que a transportadora deve registrar a recusa e que o pedido poderá ser reenviado ou reembolsado sem custo, tudo exatamente conforme o trecho 2.3. A orientação adicional de acompanhar atualizações e contatar o atendimento é genérica e não contradiz a política. Não há invenção de prazos, valores ou condições além do que está no documento.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A dúvida do cliente é se pode recusar a entrega em caso de caixa molhada e danificada. A resposta confirma diretamente que pode recusar, explica o procedimento básico (registro pela transportadora) e o que acontece depois (reenvio ou reembolso sem custo), atendendo integralmente à pergunta e oferecendo orientação prática complementar."
+  },
+  "q20": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma não haver informação na base e não apresenta nenhum horário, valor ou política específica, reconhecendo a limitação e sugerindo contato com outros canais. Como não há trechos disponíveis, não há contradição nem invenção de fatos.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é sobre horário de funcionamento aos domingos. A resposta explica que essa informação não foi encontrada, que pode variar por parceiro/região e orienta o cliente a verificar no site/app ou com um atendente humano, atendendo diretamente à dúvida dentro da limitação de evidências."
+  },
+  "q21": {
+   "fidelidade": 2,
+   "justificativa_fidelidade": "A resposta afirma que o plano que cobre acidentes com líquidos é o Quantum Care Total e que a franquia por acionamento é de R$ 290,00. O trecho fornecido mostra exatamente que o plano Quantum Care Total cobre líquidos e que sua franquia por acionamento é R$ 290,00. Não há contradições nem informações inventadas.",
+   "relevancia": 2,
+   "justificativa_relevancia": "A pergunta é especificamente sobre a franquia por acionamento do plano que cobre acidentes com líquidos. A resposta identifica corretamente o plano e informa o valor da franquia, atendendo de forma direta e completa à dúvida."
+  }
+ }
+}

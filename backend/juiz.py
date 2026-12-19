@@ -42,7 +42,7 @@ NOTAS = (0, 1, 2)
 
 # Temperatura do juiz: entre 0 e 0,2. A mesma resposta precisa receber a mesma nota em toda execução;
 # com temperatura alta, a nota varia e a regressão bloqueia (ou libera) por sorte.
-TEMPERATURA = 0.0
+TEMPERATURA = 0.1
 
 CONCORDANCIA_MINIMA = 0.8  # abaixo disso, ajuste a rubrica antes de usar o juiz na regressão
 
@@ -74,40 +74,81 @@ def chamar_llm(prompt: str) -> str:
 
 
 def julgar(pergunta: str, trechos: list[dict], resposta: str) -> dict:
-    """Julga UMA resposta. trechos são os que o agente recebeu: dicionários com "doc", "secao" e "texto".
+    """Avalia uma resposta utilizando o LLM e a rubrica do juiz."""
+    from xml.sax.saxutils import escape, quoteattr
 
-    Devolve:
-        {"fidelidade": 2, "relevancia": 1,
-         "justificativa_fidelidade": "...", "justificativa_relevancia": "..."}
+    bloco = "\n".join(
+        f'<doc id={quoteattr(str(t["doc"]))} '
+        f'secao={quoteattr(str(t["secao"]))}>'
+        f'{escape(str(t["texto"]))}</doc>'
+        for t in trechos
+    )
 
-    Lança ValueError se o LLM não devolver um JSON no formato da seção # FORMATO do prompt, ou se
-    alguma nota não for 0, 1 ou 2: uma nota inválida não pode virar média.
-    """
-    # TODO [Aula 04 · Lab 2 · Parte 2] Julgue a resposta:
-    #   1. monte o bloco de trechos, um por linha, ex.: '<doc id="quantum_care.md" secao="2.1">texto</doc>'
-    #      (sem trechos, use "(nenhum trecho: o agente não recebeu evidência)");
-    #   2. prompt = modelo_do_prompt().format(pergunta=..., trechos=..., resposta=...);
-    #   3. saida = chamar_llm(prompt). Se vier cercada por ```json ... ```, tire as cercas antes do json.loads;
-    #   4. para cada critério de CRITERIOS, leia dados[criterio]["nota"] e dados[criterio]["justificativa"];
-    #      confira que a nota está em NOTAS (senão, ValueError) e devolva o dicionário do exemplo acima.
-    # Teste: python juiz.py calibrar --amostra 10 (com as notas do grupo preenchidas).
-    raise NotImplementedError("Aula 04 · Lab 2 · Parte 2: julgue a resposta com o LLM em juiz.julgar()")
+    if not bloco:
+        bloco = "(nenhum trecho: o agente não recebeu evidência)"
+
+    prompt = modelo_do_prompt().format(
+        pergunta=escape(pergunta),
+        trechos=bloco,
+        resposta=escape(resposta)
+    )
+
+    saida = chamar_llm(prompt).strip()
+
+    if saida.startswith("```"):
+        linhas = saida.splitlines()
+        if len(linhas) >= 3 and linhas[-1].strip() == "```":
+            saida = "\n".join(linhas[1:-1]).strip()
+
+    try:
+        dados = json.loads(saida)
+        resultado = {}
+
+        for criterio in CRITERIOS:
+            nota = dados[criterio]["nota"]
+            justificativa = dados[criterio]["justificativa"]
+
+            if type(nota) is not int or nota not in NOTAS:
+                raise ValueError(f"Nota inválida para {criterio}: {nota}")
+
+            if not isinstance(justificativa, str) or not justificativa.strip():
+                raise ValueError(f"Justificativa inválida para {criterio}")
+
+            resultado[criterio] = nota
+            resultado[f"justificativa_{criterio}"] = justificativa
+
+        return resultado
+
+    except (KeyError, TypeError, ValueError) as erro:
+        raise ValueError(f"Resposta inválida do juiz: {erro}") from erro
 
 
 def concordancia(grupo: list[int], juiz: list[int]) -> dict:
-    """Quanto as notas do juiz batem com as do grupo, na mesma ordem.
+    """Calcula a concordância entre as avaliações humanas e do juiz."""
 
-        concordancia([2, 1, 0, 2], [2, 2, 0, 2]) -> {"n": 4, "exata": 0.75, "ate_1": 1.0, "divergentes": [1]}
+    if len(grupo) != len(juiz):
+        raise ValueError("As listas devem possuir o mesmo tamanho.")
 
-    - exata: fração das respostas em que as notas são iguais (é a que decide se o juiz serve);
-    - ate_1: fração em que a diferença é no máximo 1 ponto;
-    - divergentes: os índices (0, 1, 2...) em que as notas são diferentes, para o grupo ler e ajustar a rubrica.
-    Listas de tamanhos diferentes lançam ValueError.
-    """
-    # TODO [Aula 04 · Lab 2 · Parte 2] Calcule as três medidas acima.
-    #   Listas vazias: {"n": 0, "exata": 0.0, "ate_1": 0.0, "divergentes": []}.
-    # Teste: python juiz.py teste
-    raise NotImplementedError("Aula 04 · Lab 2 · Parte 2: calcule a concordância entre grupo e juiz em juiz.concordancia()")
+    n = len(grupo)
+
+    if n == 0:
+        return {
+            "n": 0,
+            "exata": 0.0,
+            "ate_1": 0.0,
+            "divergentes": []
+        }
+
+    diferencas = [abs(g - j) for g, j in zip(grupo, juiz)]
+
+    return {
+        "n": n,
+        "exata": sum(d == 0 for d in diferencas) / n,
+        "ate_1": sum(d <= 1 for d in diferencas) / n,
+        "divergentes": [
+            i for i, d in enumerate(diferencas) if d != 0
+        ]
+    }
 
 
 # ---------------------------------------------------------------- os trechos que o agente recebeu

@@ -2307,34 +2307,73 @@ enquanto o comentário `TODO` estiver no `juiz_v1.md`, o `juiz.py` lança o erro
 
 ## 28. Entrega do agente v3
 
-**Prazo: até segunda-feira, 21 de dezembro de 2026, às 23h59.**
+**Grupo 06 - MBA em AI Engineering & Multi-Agents**
 
-- [ ] Tag `v3` no commit entregue (`git tag v3` e `git push origin aula04 --tags`)
-- [ ] `results/comparacao_v3.md`, com a busca escolhida e o motivo **em números** (Hit@3, MRR, ms/pergunta)
-- [ ] `KB_LIMIAR` na escala do reranker, justificado com a saída do `calibrar.py --score rerank`
-- [ ] `golden_v3.json` completo: q14 a q21 preenchidas, sem `_todo`, com `revisado_por`
-- [ ] Juiz calibrado: `prompts/juiz_v1.md` e `results/juiz_calibracao.json` com a concordância (meta: 0,80 ou mais)
-- [ ] `regressao.py` completo e a saída da comparação v2 × v3 (com o código de saída)
-- [ ] `results/placar_v3.md` preenchido, com a decisão do grupo
-- [ ] Três limitações do v3, cada uma com a camada que falhou: busca, reranker, prompt ou avaliação
+**Branch:** grupo-06-aula04
 
-### Resultados do v3
+| Integrante | RM |
+|---|---|
+| Monica Estrela da Silva | 377156 |
+| Cristian Emidio | 378479 |
+| Lucas Estevam | 378463 |
+| Abadio | 377715 |
 
-- Busca escolhida (`hibrido` ou `hibrido_rerank`) e por quê:
-- `KB_CANDIDATOS`, `KB_TOP_K` e `KB_LIMIAR` escolhidos e por quê:
-- Concordância do juiz e o que mudou na rubrica para chegar nela:
-- Saída do `regressao.py` (liberado ou bloqueado) e o que o grupo fez com ela:
+### Configuracao do v3
 
-Saída do `calibrar.py --score rerank`:
+- KB_BACKEND=hibrido
+- KB_CANDIDATOS=20
+- KB_TOP_K=3
+- KB_LIMIAR=-0.941
+- RRF: k=60
+- LLM: fiap-standard
+- Temperatura: 0.1
 
-```
-(cole aqui)
-```
+### Resultados
 
-### Limitações do v3
+| Metrica | v2 | v3 |
+|---|---:|---:|
+| Hit@3 | 0.90 | 0.93 |
+| MRR | 0.834 | 0.925 |
+| Respostas corretas | 18/21 | 11/21 |
+| Fidelidade | 97.6% | 78.6% |
+| Relevancia | 95.2% | 52.4% |
+| Abstencao correta | 4/5 | 4/5 |
+| Tokens por pergunta | 304 | 301 |
+| Latencia p95 (ms) | 2884 | 3669 |
 
-| # | Limitação observada | Camada que falhou (busca, reranker, prompt ou avaliação) |
-|---|---|---|
-| 1 |  |  |
-| 2 |  |  |
-| 3 |  |  |
+### Juiz e regressao
+
+- Golden Set com 21 perguntas.
+- Concordancia de fidelidade: 80%.
+- Concordancia de relevancia: 100%.
+- Regressao v2 x v3: BLOQUEADO, codigo 1.
+- Teste de sabotagem: BLOQUEADO, codigo 1.
+- Prompt original restaurado.
+
+As notas de referencia do juiz foram elaboradas com auxilio
+de IA e devem ser validadas pelos integrantes do grupo.
+
+### Decisao arquitetural
+
+O v3 ainda nao deve substituir o v2.
+Apesar dos ganhos na recuperacao de evidencias, houve
+reducao da correcao e da fidelidade das respostas.
+
+Os resultados detalhados, comandos de reproducao e
+limitacoes encontram-se nas secoes 23 a 27 deste README
+e no placar final.
+
+### Evidencias e entregaveis
+
+- [Comparacao das buscas](backend/results/comparacao_v3.md)
+- [Calibracao do reranker](backend/results/calibracao_rerank.json)
+- [Golden Set](backend/golden_v3.json)
+- [Rubrica do juiz](backend/prompts/juiz_v1.md)
+- [Calibracao do juiz](backend/results/juiz_calibracao.json)
+- [Baseline v2](backend/results/baseline_v2.json)
+- [Regressao](backend/regressao.py)
+- [Teste de sabotagem](backend/results/metricas_v2_sabotado.json)
+- [Placar final e limitacoes](backend/results/placar_v3.md)
+
+A configuracao utiliza uma chave de API local no arquivo .env.
+Nenhuma credencial deve ser publicada no repositorio.
